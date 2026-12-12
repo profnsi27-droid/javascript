@@ -1,0 +1,27 @@
+JS Lab - version sans serveur
+=============================
+Un seul fichier : index.html. Aucune installation, aucune base de données, aucun compte.
+
+UTILISER EN LOCAL (le plus simple)
+  Double-cliquez sur index.html : il s'ouvre dans le navigateur (Chrome, Firefox, Edge, Safari).
+  Fonctionne hors ligne. Copiez le fichier sur une clé USB ou un dossier partagé de la classe.
+  Chaque élève a sa progression dans SON navigateur, sur SON appareil.
+
+METTRE EN LIGNE GRATUITEMENT (hébergement de pages statiques)
+  Au choix : GitHub Pages, Netlify, Cloudflare Pages (comptes gratuits).
+  Principe : déposer index.html dans un dépôt/dossier, puis activer la publication.
+  Les interfaces changent : suivez le guide « déployer un site statique » du service choisi.
+  Pensez à vérifier que l'adresse est en https.
+
+SUIVI DES ÉLÈVES SANS SERVEUR
+  1. L'élève ouvre « Mon tableau de bord », saisit son nom, clique « Générer mon code bilan »
+     et envoie ce code à l'enseignant (mail, messagerie, ENT).
+  2. L'enseignant ouvre « Espace enseignant », colle les codes, clique « Importer ».
+     Il obtient le tableau de classe, les difficultés fréquentes et un export pour tableur.
+  Les bilans importés restent dans le navigateur de l'enseignant.
+
+LIMITES
+  - Progression stockée dans le navigateur : effacer les données du site, changer de navigateur
+    ou d'appareil la fait perdre. Les élèves peuvent renvoyer un nouveau code bilan à tout moment.
+  - Un code bilan peut être modifié par un élève : suivi pédagogique, pas évaluation notée.
+  - Pas de comptes, pas de suivi en direct (voir la version PHP pour cela).

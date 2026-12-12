@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>JS Lab – Apprendre JavaScript</title>
+<meta name="claude:search" content="Plateforme interactive en français pour apprendre JavaScript après HTML et CSS. On lit les leçons, on compare une page statique, stylée puis dynamique, on écrit du HTML, CSS et JavaScript dans un éditeur en direct avec console et on passe un quiz. Ressemble à un mini Codecademy ou à un bac à sable de code.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5d6780;--bd:#dde1ee;--js:#e8a800;--html:#e5532d;--css:#2d7be5;--ok:#1a9e5c;--ko:#d6334a;--code:#10151f;--codetx:#e6eaf5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f131c;--card:#181e2b;--tx:#e8ecf6;--mu:#9aa5bf;--bd:#2a3347;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f131c;--card:#181e2b;--tx:#e8ecf6;--mu:#9aa5bf;--bd:#2a3347;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;min-height:100vh}
+nav{width:270px;background:var(--card);border-right:1px solid var(--bd);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+nav h1{font-size:20px;margin:0 8px 4px}nav small{display:block;margin:0 8px 14px;color:var(--mu)}
+nav button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:9px 10px;border-radius:9px;font:inherit;font-size:14.5px;cursor:pointer;align-items:center}
+nav button:hover{background:var(--bg)}nav button.on{background:var(--js);color:#1d1600;font-weight:600}
+nav button[disabled]{opacity:.45;cursor:not-allowed}
+nav .n{width:24px;height:24px;border-radius:50%;background:var(--bd);display:grid;place-items:center;font-size:12px;flex-shrink:0;color:var(--tx)}
+nav button.done .n{background:var(--ok);color:#fff}
+.bar{height:8px;background:var(--bd);border-radius:9px;margin:6px 8px 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:.4s}
+main{flex:1;min-width:0;padding:28px clamp(16px,4vw,48px) 60px;max-width:1000px}
+h2{font-size:28px;margin:0 0 4px}h3{margin:28px 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;color:#fff;margin-right:4px}
+.h{background:var(--html)}.c{background:var(--css)}.j{background:var(--js);color:#1d1600}
+.note{border-left:4px solid var(--js);padding:8px 14px;background:var(--bg);border-radius:0 8px 8px 0;margin:12px 0;font-size:15px}
+.warn{border-color:var(--ko)}
+pre,textarea{background:var(--code);color:var(--codetx);border-radius:10px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;padding:12px;margin:0;overflow:auto;white-space:pre}
+textarea{width:100%;height:230px;border:1px solid var(--bd);resize:vertical;tab-size:2}
+.btn{background:var(--js);color:#1d1600;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.s{background:var(--bd);color:var(--tx)}.btn:active{transform:scale(.97)}
+.tabs{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--tx);color:var(--bg)}
+iframe{width:100%;height:220px;border:1px solid var(--bd);border-radius:10px;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#con{min-height:70px;max-height:150px;font-size:13px}.e{color:#ff7b8f}.l{color:#8fe3a8}
+.q p{margin:.4em 0}.q label{display:block;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;margin:5px 0;cursor:pointer}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.mods div{border:1px dashed var(--bd);border-radius:10px;padding:10px;font-size:14px;color:var(--mu)}
+code{background:var(--bg);padding:1px 6px;border-radius:5px;font-size:.92em}
+#bot-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 4px 14px #0003}
+#bot{position:fixed;right:16px;bottom:calc(70px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));height:min(520px,70vh);display:none;flex-direction:column;background:var(--card);border:1px solid var(--bd);border-radius:14px;z-index:20;box-shadow:0 8px 30px #0004}
+#bot.open{display:flex}
+#edw{position:relative;height:250px;background:var(--code);border-radius:10px;border:1px solid var(--bd);overflow:hidden}
+#gut,#hl,#edw #ed{font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0;padding:12px;white-space:pre;tab-size:2;border:0;position:absolute;top:0;bottom:0;border-radius:0}
+#gut{left:0;width:46px;color:#6b7694;text-align:right;overflow:hidden;background:#0b0f17;padding-right:8px}
+#hl{left:46px;right:0;overflow:hidden;color:#e6eaf5;pointer-events:none}
+#edw #ed{left:46px;width:calc(100% - 46px);height:100%;background:transparent;color:transparent;caret-color:#fff;resize:none;overflow:auto;outline:0}
+.tk-k{color:#ff9d5c}.tk-s{color:#8fe3a8}.tk-c{color:#6b7694;font-style:italic}.tk-n{color:#7fb4ff}.tk-t{color:#ff7b8f}#blog{flex:1;overflow:auto;padding:10px;font-size:14px;line-height:1.5}
+.bm{margin:6px 0;padding:8px 10px;border-radius:10px;background:var(--bg)}.bm.u{background:var(--js);color:#1d1600;margin-left:30px}.bm pre{font-size:12px;margin:6px 0}
+body.proj{font-size:20px}body.proj nav{width:200px}body.proj pre,body.proj textarea{font-size:17px}body.proj h2{font-size:38px}body.proj .btn{font-size:18px}
+@media(max-width:820px){body{display:block}nav{position:static;width:auto;height:auto;border:0;border-bottom:1px solid var(--bd)}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+<h1>⚡ JS Lab</h1><small>De HTML/CSS à une page vivante</small>
+<div class="bar"><i id="pb"></i></div>
+<button id="proj-btn"><span class="n">🎦</span>Mode vidéoprojecteur</button>
+<button data-m="0"><span class="n">📊</span>Mon tableau de bord</button>
+<button data-m="11"><span class="n">🧑‍🏫</span>Espace enseignant</button>
+<button data-m="1" class="on"><span class="n">1</span>Découvrir JavaScript</button>
+<button data-m="2"><span class="n">2</span>Insérer JS dans HTML</button>
+<button data-m="3"><span class="n">3</span>Variables et types</button>
+<button data-m="4"><span class="n">4</span>Entrées / sorties</button>
+<button data-m="5"><span class="n">5</span>Conditions</button>
+<button data-m="6"><span class="n">6</span>Boucles</button>
+<button data-m="7"><span class="n">7</span>Fonctions</button>
+<button data-m="8"><span class="n">8</span>Tableaux</button>
+<button data-m="9"><span class="n">9</span>DOM et événements</button>
+<button data-m="10"><span class="n">10</span>Mini-projet notes</button>
+<small style="margin-top:14px">Cours complet : 10 modules.</small>
+</nav>
+<main>
+<button class='btn' id='bot-btn'>🤖 Aide</button>
+<div id='bot'><div style='padding:10px;border-bottom:1px solid var(--bd)'><b>Assistant JS</b> <small style='color:var(--mu)'>— hors ligne, sans IA externe</small></div><div id='blog'></div>
+<div style='padding:8px 8px 0;display:flex;gap:6px;flex-wrap:wrap'><button class='btn s' id='bh'>💡 Indice</button><button class='btn s' id='bx'>🔍 Expliquer mon code</button></div>
+<div style='display:flex;gap:6px;padding:8px'><textarea id='bin' style='height:56px;flex:1' placeholder='Pose une question ou colle du code…'></textarea><button class='btn' id='bsend'>Envoyer</button></div></div>
+<!-- MODULE 0 -->
+<section id='m0' hidden>
+<h2>📊 Mon tableau de bord</h2>
+<div id='dash'></div>
+<div class='card'><b>📤 Envoyer mon bilan à l’enseignant</b><p style='margin:6px 0'>Ton nom : <input id='sname' class='inp' placeholder='Prénom Nom'> <button class='btn' id='bexp'>Générer mon code bilan</button></p>
+<textarea id='bcode' readonly style='height:80px;display:none;white-space:pre-wrap;word-break:break-all'></textarea><div class='note' id='bmsg' style='display:none'></div></div>
+</section>
+<!-- MODULE 11 -->
+<section id='m11' hidden>
+<h2>🧑‍🏫 Espace enseignant</h2>
+<div class='note'><b>Fonctionnement sans base de données :</b> chaque élève génère un code bilan (Mon tableau de bord → Envoyer mon bilan) et te l’envoie. Colle les codes ici : le suivi de la classe est calculé dans ton navigateur et reste sur ton appareil. Cet espace n’est pas protégé par mot de passe.</div>
+<div class='card'><b>Importer des bilans</b> (un ou plusieurs codes, séparés par des espaces ou des retours à la ligne)
+<textarea id='timp' style='height:90px;white-space:pre-wrap;word-break:break-all'></textarea>
+<p style='margin:8px 0'><button class='btn' id='tload'>Importer</button> <button class='btn s' id='tclr'>Vider la classe</button> <span id='tmsg'></span></p></div>
+<div id='tres'></div>
+<div class='card'><b>Export (tableur)</b> — copie ce texte et colle-le dans Excel ou LibreOffice (séparateur « ; »)
+<textarea id='tcsv' readonly style='height:110px'></textarea><p style='margin:8px 0'><button class='btn s' id='tcopy'>Copier</button></p></div>
+<div class='note'>Le cours complet, les exercices et les corrections sont consultables dans le menu de gauche. Active le <b>mode vidéoprojecteur</b> pour la classe.</div>
+</section>
+<!-- MODULE 1 -->
+<section id="m1">
+<h2>Module 1 — Découvrir JavaScript</h2>
+<p style="color:var(--mu)">Tu connais déjà <span class="tag h">HTML</span> (la structure) et <span class="tag c">CSS</span> (l’apparence). Voici <span class="tag j">JavaScript</span> : le comportement.</p>
+<div class="card">
+<b>JavaScript, c’est quoi ?</b>
+<ul>
+<li>Un <b>langage de script</b> léger, très populaire sur Internet.</li>
+<li>Un langage <b>interprété</b> : le code s’exécute sans compilation préalable.</li>
+<li>Exécuté <b>côté client</b> : c’est le navigateur qui lit et exécute le code.</li>
+<li>Il permet de modifier le contenu et le style, changer des images, masquer/afficher des éléments, sans recharger la page.</li>
+</ul>
+<div class="note">Les moteurs des navigateurs ne sont pas tous identiques : teste tes pages sur plusieurs navigateurs. <i>(Séance 16)</i></div>
+</div>
+<h3>Démo : une même page en 3 étapes</h3>
+<div class="tabs" id="demoTabs">
+<button class="on" data-s="0">1 · HTML seul</button><button data-s="1">2 · + CSS</button><button data-s="2">3 · + JavaScript</button>
+</div>
+<div class="grid"><pre id="demoCode"></pre><iframe id="demoFrame" sandbox="allow-scripts" title="Démo"></iframe></div>
+<p id="demoTxt" class="note"></p>
+<div class="card">
+<b>Que fait le navigateur ?</b> <button class="btn s" id="anim">▶ Rejouer l’animation</button>
+<div id="flow" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px"></div>
+</div>
+<div class="card q" id="q1"></div>
+</section>
+
+<!-- MODULE 2 -->
+<section id="m2" hidden>
+<h2>Module 2 — Insérer JavaScript dans une page HTML</h2>
+<div class="card">
+<p><b>Deux façons</b> d’insérer du code :</p>
+<div class="grid">
+<div><b>Interne</b> (dans la page)<pre>&lt;script&gt;
+  alert("Bonjour !");
+&lt;/script&gt;</pre></div>
+<div><b>Externe</b> (fichier <code>.js</code>) — recommandé pour les projets<pre>&lt;script src="script.js"&gt;&lt;/script&gt;</pre></div>
+</div>
+<ul>
+<li>Projet type : <code>index.html</code> + <code>style.css</code> + <code>script.js</code> dans le même dossier.</li>
+<li>Le script s’exécute <b>à l’endroit où se trouve la balise</b>. On le place en général en fin de <code>&lt;body&gt;</code>, juste avant <code>&lt;/body&gt;</code> : ainsi les éléments existent déjà.</li>
+<li>L’attribut <code>type="text/javascript"</code> est facultatif en HTML5.</li>
+<li>Termine tes instructions par <code>;</code> et commente avec <code>//</code> ou <code>/* … */</code>.</li>
+<li>La <b>console</b> (touche F12 dans le navigateur) sert à tester et déboguer : <code>console.log(...)</code>.</li>
+</ul>
+<div class="note warn"><b>Bonnes pratiques actuelles.</b> <code>document.write()</code> apparaît dans les supports, qui précisent qu’il est « pour essai » : appelé après le chargement, il efface toute la page. Dans nos projets, on modifiera plutôt le DOM (module 9). Préfère aussi <code>let</code>/<code>const</code> à <code>var</code>.</div>
+<div class="note warn"><b>Erreurs relevées dans les supports</b> (complément pédagogique) :
+<br>• Diapo « Externe » : <code>alert('\c\'est …')</code> — le <code>\c</code> est inutile ; écrire <code>alert('c\'est mon premier exemple');</code>. De plus, l’exemple « externe » ne contient pas de <code>src="script.js"</code>.
+<br>• Séance 16 : <code>var a, b=12,15</code> ne déclare pas deux valeurs ; écrire <code>var a = 12, b = 15;</code>. Et dans <code>alert('Le produit est '+ produit+', …)</code>, les guillemets sont déséquilibrés.
+<br>• « VAR, var et Var sont le même mot-clé » est faux : JavaScript est sensible à la casse, seul <code>var</code> fonctionne.</div>
+</div>
+
+<h3>🧪 Atelier : HTML + CSS + JavaScript</h3>
+<p>Modifie les trois fichiers puis clique sur <b>Exécuter</b>. Le résultat et la console s’affichent immédiatement.</p>
+<div class="tabs" id="edTabs">
+<button class="on" data-f="html"><span class="tag h">HTML</span> index.html</button>
+<button data-f="css"><span class="tag c">CSS</span> style.css</button>
+<button data-f="js"><span class="tag j">JS</span> script.js</button>
+</div>
+<div id="edw"><pre id="gut" aria-hidden="true">1</pre><pre id="hl" aria-hidden="true"></pre><textarea id="ed" spellcheck="false" aria-label="Éditeur de code"></textarea></div>
+<p style="margin:10px 0"><button class="btn" id="run">▶ Exécuter</button> <button class="btn s" id="reset">↺ Réinitialiser</button></p>
+<div class="grid"><iframe id="out" sandbox="allow-scripts allow-modals" title="Résultat"></iframe>
+<div><b>Console</b><pre id="con"></pre></div></div>
+<div class="note" id="chk"></div>
+
+<h3>Défi</h3>
+<div class="card"><p>Dans <code>script.js</code>, fais en sorte que le titre <code>&lt;h1&gt;</code> affiche « Bravo ! » et que la console affiche « Script chargé ». Indice : <code>document.getElementById("titre").textContent = "…";</code></p></div>
+<div class="card q" id="q2"></div>
+</section>
+
+<!-- MODULE 3 -->
+<section id="m3" hidden>
+<h2>Module 3 — Variables et types de données</h2>
+<div class="card">
+<p>Une <b>variable</b> est une boîte avec une étiquette (son nom) qui contient une valeur. Cette valeur peut changer pendant le script.</p>
+<pre>let age = 15;        // let : modifiable, portée limitée au bloc
+const PI = 3.14;     // const : lecture seule
+var x = 5;           // var : ancienne forme (portée fonction), à éviter
+age = 16;            // on change la valeur : pas de "let" la 2e fois</pre>
+<ul>
+<li><b>Casse</b> : <code>nom</code>, <code>Nom</code> et <code>NOM</code> sont 3 variables différentes. Un nom commence par une lettre ou <code>_</code>. Convention <b>camelCase</b> : <code>codeCompteBancaire</code>.</li>
+<li><b>Typage dynamique</b> : la même variable peut changer de type.</li>
+<li>Types : <code>Number</code> (<code>/ * - + %</code>, <code>Math.pow(x,n)</code>), <code>String</code> ("texte"), <code>Boolean</code> (<code>true</code>/<code>false</code>, opérateurs <code>&amp;&amp; || !</code>), <code>undefined</code> (déclarée sans valeur).</li>
+<li>Chaînes : <code>+</code> concatène ; les <i>backticks</i> permettent <code>`J'habite à ${ville}`</code>.</li>
+</ul>
+</div>
+<h3>🧪 La boîte à variable</h3>
+<div class="card">Tape une valeur (essaie <code>42</code>, <code>"42"</code>, <code>true</code>, <code>bonjour</code>, ou rien) :
+<input id="v3in" value="42" style="padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit">
+<div id="v3box" style="margin-top:12px"></div></div>
+<h3>🧪 Le + et la comparaison</h3>
+<div class="card">Un champ de texte renvoie <b>toujours une chaîne</b>. Tape un nombre :
+<input id="v3x" value="3" style="padding:8px;width:90px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit">
+<pre id="v3out" style="margin-top:10px"></pre>
+<div class="note"><code>==</code> compare la valeur (en convertissant), <code>===</code> compare valeur <b>et</b> type : préfère toujours <code>===</code>.</div></div>
+<div class="card q" id="q3"></div>
+</section>
+
+<!-- MODULE 4 -->
+<section id="m4" hidden>
+<h2>Module 4 — Entrées et sorties</h2>
+<div class="card">
+<ul>
+<li><code>alert(msg)</code> : boîte avec bouton OK.</li>
+<li><code>prompt(msg)</code> : demande une saisie, renvoie <b>toujours une chaîne</b> (ou <code>null</code> si Annuler).</li>
+<li><code>console.log(...)</code> : affiche dans la console (F12), utile pour déboguer.</li>
+<li><code>Number("12.2")</code> → 12.2 ; <code>parseFloat</code> → décimal ; <code>parseInt("12.2")</code> → 12 (entier) ; <code>typeof x</code> donne le type.</li>
+<li>Afficher sur la page (méthode actuelle) : <code>document.getElementById("res").textContent = "…";</code></li>
+</ul>
+<pre>let a = prompt("Premier nombre ?");   // "3"  (texte !)
+let b = prompt("Second nombre ?");    // "4"
+console.log(a + b);                   // "34" → concaténation
+console.log(Number(a) + Number(b));   // 7   → addition</pre>
+</div>
+<h3>🧪 Simulateur de prompt()</h3>
+<div class="card">
+<input id="p1" value="3" style="padding:8px;width:80px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit"> et
+<input id="p2" value="4" style="padding:8px;width:80px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit">
+<pre id="pout" style="margin-top:10px"></pre></div>
+<h3>✍️ Exercice autocorrigé</h3>
+<div class="card"><p>Complète la fonction : <code>a</code> et <code>b</code> sont des <b>chaînes</b> (comme celles renvoyées par <code>prompt</code>). Elle doit <b>retourner</b> leur somme numérique.</p>
+<textarea id="ex4" spellcheck="false" style="height:130px">function somme(a, b) {
+  return a + b;
+}</textarea>
+<p style="margin:10px 0"><button class="btn" id="ck4">Vérifier</button></p>
+<div class="note" id="fb4">Le résultat de la vérification apparaîtra ici.</div></div>
+<div class="card q" id="q4"></div>
+</section>
+
+<style>.fn{padding:8px 16px;border:2px solid var(--bd);border-radius:10px;background:var(--card);transition:.3s;text-align:center}.fn.hit{background:var(--js);color:#1d1600;border-color:var(--js)}.fn.ok.hit{background:var(--ok);color:#fff;border-color:var(--ok)}.fn.ko.hit{background:var(--ko);color:#fff;border-color:var(--ko)}.inp{padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}</style>
+<!-- MODULE 5 -->
+<section id='m5' hidden>
+<h2>Module 5 — Structures conditionnelles</h2>
+<div class='card'>
+<p>Une condition permet au programme de <b>choisir</b> un chemin. La condition est une valeur booléenne (<code>true</code> ou <code>false</code>) entre parenthèses ; le bloc de code est délimité par des accolades. Indente toujours le bloc.</p>
+<pre>let nombre = Number(prompt('Saisir un nombre :'));
+if (nombre < 0) {
+  console.log(nombre + ' est négatif');
+} else if (nombre === 0) {
+  console.log('nul');
+} else {
+  console.log(nombre + ' est positif');
+}</pre>
+<ul><li>Comparaisons : <code>== != === !== &lt; &lt;= &gt; &gt;=</code> — préfère <code>===</code> (valeur <b>et</b> type).</li>
+<li>Logique : <code>&amp;&amp;</code> (ET), <code>||</code> (OU), <code>!</code> (NON). Ex : <code>note &gt;= 0 &amp;&amp; note &lt;= 20</code>.</li>
+<li><code>switch</code> : pratique pour tester l’<b>égalité</b> avec beaucoup de cas ; pense au <code>break</code> et au <code>default</code>.</li></ul>
+<pre>switch (couleur) {
+  case 'rouge': console.log('J’aime le rouge'); break;
+  case 'vert':  console.log('J’aime le vert');  break;
+  default:      console.log('Je n’aime pas le ' + couleur);
+}</pre>
+<div class='note'><b>Aléatoire (supports)</b> : <code>Math.floor(Math.random()*(b-a+1)+a)</code> donne un entier entre a et b inclus. <code>Math.sqrt(x)</code> = racine carrée. <i>Note :</i> le support écrit « defautlt » dans un exemple de switch : c’est <code>default</code>.</div></div>
+<h3>🧪 Organigramme animé</h3>
+<div class='card'>Nombre : <input id='fn' type='number' value='7' class='inp' style='width:90px'>
+<select id='fc' class='inp'><option>nombre &lt; 0</option><option>nombre % 2 === 0</option><option>nombre &gt;= 10</option></select>
+<button class='btn' id='fgo'>▶ Lancer</button>
+<div style='display:grid;gap:8px;justify-items:center;margin-top:14px'>
+<div class='fn' id='f0'>Départ</div>↓<div class='fn' id='f1'>Test de la condition</div>
+<div style='display:flex;gap:30px;flex-wrap:wrap;justify-content:center'><div class='fn ok' id='f2'>VRAI → bloc if</div><div class='fn ko' id='f3'>FAUX → bloc else</div></div>↓<div class='fn' id='f4'>Résultat</div></div></div>
+<h3>✍️ Exercice autocorrigé</h3>
+<div class='card'><p>Écris <code>plusGrand(a, b, c)</code> qui <b>retourne</b> la plus grande des trois valeurs.</p>
+<textarea id='ex5' spellcheck='false' style='height:130px'>function plusGrand(a, b, c) {
+  return a;
+}</textarea>
+<p style='margin:10px 0'><button class='btn' id='ck5'>Vérifier</button></p><div class='note' id='fb5'>Résultat ici.</div></div>
+<div class='card q' id='q5'></div>
+</section>
+
+<!-- MODULE 6 -->
+<section id='m6' hidden>
+<h2>Module 6 — Les boucles</h2>
+<div class='card'>
+<div class='grid'>
+<div><b>for</b> : nombre de tours connu<pre>for (let i = 1; i <= 10; i++) {
+  // bloc répété
+}</pre><small>initialisation (1 fois) · condition (avant chaque tour) · incrémentation (après chaque tour). Déclare <code>i</code> avec <code>let</code>.</small></div>
+<div><b>while</b> : test au début<pre>let nombre = 1;
+while (nombre < 88) {
+  nombre = nombre * 2;
+}</pre><small>On peut ne jamais entrer. La condition doit devenir fausse un jour !</small></div></div>
+<div style='margin-top:12px'><b>do … while</b> : test à la fin → <b>au moins un passage</b><pre>let x = 1;
+do {
+  console.log('x vaut ' + x);
+  x++;
+} while (x < 5);</pre></div>
+<div class='note'>Piège classique : ne jamais entrer dans la boucle, ou ne jamais en sortir. Pour déboguer, affiche les variables avec <code>console.log</code>.</div></div>
+<h3>🧪 Visualiseur de boucle</h3>
+<div class='card'>
+<select id='lt' class='inp'><option value='for'>for</option><option value='while'>while</option><option value='do'>do…while</option></select>
+i départ <input id='ls' type='number' value='1' class='inp' style='width:70px'> condition i &lt; <input id='ll' type='number' value='4' class='inp' style='width:70px'>
+<label><input type='checkbox' id='lf'> oublier i++</label>
+<p style='margin:10px 0'><button class='btn' id='lnext'>Étape suivante ▶</button> <button class='btn s' id='lall'>Tout</button> <button class='btn s' id='lrst'>↺</button></p>
+<pre id='lcode'></pre><pre id='ltr' style='margin-top:8px;min-height:60px'></pre>
+<div class='note' id='lmsg'>Essaie départ = 10 et condition i &lt; 4 : compare <b>while</b> (0 tour) et <b>do…while</b> (1 tour).</div></div>
+<h3>🎲 Exercice du support : 10 fois le 6</h3>
+<div class='card'><button class='btn' id='dice'>Lancer le dé jusqu’à 10 six</button><pre id='dout' style='margin-top:10px'>Clique pour simuler.</pre></div>
+<h3>✍️ Exercice autocorrigé (moyenne avec for)</h3>
+<div class='card'><p>Complète <code>moyenne(notes)</code> : parcours le tableau avec une boucle et <b>retourne</b> la moyenne.</p>
+<textarea id='ex6' spellcheck='false' style='height:150px'>function moyenne(notes) {
+  let somme = 0;
+  for (let i = 0; i < notes.length; i++) {
+    somme = somme + notes[i];
+  }
+  return somme;
+}</textarea>
+<p style='margin:10px 0'><button class='btn' id='ck6'>Vérifier</button></p><div class='note' id='fb6'>Résultat ici. Une boucle infinie sera détectée.</div></div>
+<div class='card q' id='q6'></div>
+</section>
+
+<!-- MODULE 7 -->
+<section id='m7' hidden>
+<h2>Module 7 — Les fonctions</h2>
+<div class='card'>
+<p>Une fonction est un bloc de code <b>nommé et réutilisable</b>. On la déclare une fois, on l’appelle autant de fois qu’on veut.</p>
+<pre>function addition(x, y) {   // x, y : paramètres
+  return x + y;             // valeur retournée
+}
+let resultat = addition(5, 10);  // 5 et 10 : arguments
+console.log(resultat);           // 15</pre>
+<ul><li>Une variable déclarée dans une fonction est <b>locale</b> : invisible en dehors.</li>
+<li>Une fonction peut n’avoir aucun paramètre.</li>
+<li>Conseils : nom qui a du sens, un rôle clair, et au-delà d’une quinzaine de lignes, découpe-la.</li></ul></div>
+<h3>🧪 La fonction est une boîte</h3>
+<div class='card'>a <input id='fa' type='number' value='6' class='inp' style='width:80px'> b <input id='fb' type='number' value='4' class='inp' style='width:80px'>
+<select id='fsel' class='inp'><option value='0'>addition(a, b)</option><option value='1'>aire(a, b)</option><option value='2'>plusGrand(a, b)</option></select> <button class='btn' id='fbx'>▶ Appeler</button>
+<div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px'><div class='fn' id='b0'>Entrées</div>→<div class='fn' id='b1'>Traitement</div>→<div class='fn' id='b2'>Sortie</div></div></div>
+<h3>🧪 return ou console.log ?</h3>
+<div class='card'><pre>function afficher(a, b) { console.log(a + b); }
+function retourner(a, b) { return a + b; }</pre>
+<button class='btn s' id='r1'>let r = afficher(2, 3)</button> <button class='btn s' id='r2'>let r = retourner(2, 3)</button>
+<pre id='rout' style='margin-top:8px'>Clique sur un bouton.</pre>
+<div class='note'><code>console.log</code> <b>affiche</b> (pour l’humain) ; <code>return</code> <b>renvoie</b> une valeur (pour le programme) et termine la fonction.</div></div>
+<h3>✍️ Exercices autocorrigés</h3>
+<div class='card'><p>1. <code>aire(l, L)</code> retourne l’aire d’un rectangle.</p>
+<textarea id='ex7a' spellcheck='false' style='height:90px'>function aire(l, L) {
+  console.log(l * L);
+}</textarea>
+<p style='margin:10px 0'><button class='btn' id='ck7a'>Vérifier</button></p><div class='note' id='fb7a'>Résultat ici.</div>
+<p>2. <code>noteValide(n)</code> retourne <code>true</code> si la note est entre 0 et 20 (inclus), sinon <code>false</code>.</p>
+<textarea id='ex7b' spellcheck='false' style='height:90px'>function noteValide(n) {
+  
+}</textarea>
+<p style='margin:10px 0'><button class='btn' id='ck7b'>Vérifier</button></p><div class='note' id='fb7b'>Résultat ici.</div></div>
+<div class='card q' id='q7'></div>
+</section>
+
+<!-- MODULE 8 -->
+<section id='m8' hidden>
+<h2>Module 8 — Les tableaux (Array)</h2>
+<div class='card'>
+<pre>let notes = [12, 8, 15];
+console.log(notes[0]);        // 12 (les indices commencent à 0)
+notes[1] = 10;                // modification
+console.log(notes.length);    // 3
+for (let i = 0; i < notes.length; i++) { console.log(notes[i]); }</pre>
+<ul><li>Un tableau stocke plusieurs valeurs (de types même mélangés). Dernier indice : <code>length - 1</code>.</li>
+<li>Méthodes usuelles : <code>push(v)</code> (ajoute à la fin), <code>pop()</code> (retire le dernier), <code>splice(i, 1)</code> (retire l’élément d’indice i), <code>indexOf(v)</code>.</li></ul>
+<div class='note warn'>Dans le support, « Var tableau=[1,2,1] » : écrire <code>var</code>/<code>let</code> en minuscules ; et la propriété s’appelle <code>length</code> (pas « lenght »).</div></div>
+<h3>🧪 Manipuler un tableau</h3>
+<div class='card'>Valeur <input id='tv' type='number' value='5' class='inp' style='width:80px'> Indice <input id='ti' type='number' value='1' class='inp' style='width:70px'>
+<p style='margin:10px 0'><button class='btn s' id='tpush'>push</button> <button class='btn s' id='tset'>tab[i] = v</button> <button class='btn s' id='tdel'>splice(i,1)</button> <button class='btn s' id='tpop'>pop</button> <button class='btn' id='tloop'>▶ Parcourir (somme)</button></p>
+<div id='tcells' style='display:flex;gap:8px;flex-wrap:wrap'></div><pre id='tcode' style='margin-top:10px'></pre></div>
+<h3>✍️ Exercices autocorrigés</h3>
+<div class='card'><p>1. <code>maximum(tab)</code> retourne la plus grande valeur.</p>
+<textarea id='ex8a' spellcheck='false' style='height:110px'>function maximum(tab) {
+  let max = 0;
+  for (let i = 0; i < tab.length; i++) {
+    if (tab[i] > max) { max = tab[i]; }
+  }
+  return max;
+}</textarea>
+<p style='margin:10px 0'><button class='btn' id='ck8a'>Vérifier</button></p><div class='note' id='fb8a'>Résultat ici.</div>
+<p>2. <code>compter(tab, valeur)</code> retourne le nombre d’occurrences de <code>valeur</code>.</p>
+<textarea id='ex8b' spellcheck='false' style='height:90px'>function compter(tab, valeur) {
+  let n = 0;
+  return n;
+}</textarea>
+<p style='margin:10px 0'><button class='btn' id='ck8b'>Vérifier</button></p><div class='note' id='fb8b'>Résultat ici.</div></div>
+<div class='card q' id='q8'></div>
+</section>
+
+<!-- MODULE 9 -->
+<section id='m9' hidden>
+<h2>Module 9 — Interagir avec la page : DOM et événements</h2>
+<div class='card'>
+<p>Le navigateur transforme ton HTML en un <b>arbre d’éléments</b> (le DOM). JavaScript peut <b>sélectionner</b> un élément, puis le <b>modifier</b>, sans recharger la page.</p>
+<pre>const titre = document.getElementById('titre');  // 1. sélectionner
+titre.textContent = 'Nouveau titre';              // 2. modifier le texte
+titre.style.color = 'red';                        // 3. modifier le style
+image.src = 'autre.png';                          // 4. changer une image
+bloc.style.display = 'none';                      // 5. masquer ('block' pour afficher)
+bouton.addEventListener('click', function () { /* réaction */ });</pre>
+<ul><li><code>textContent</code> insère du texte (sûr). <code>innerHTML</code> interprète du HTML : à éviter avec du texte saisi par l’utilisateur.</li>
+<li><b>Événements</b> : <code>click</code> (clic), <code>mouseover</code> (survol), <code>load</code> (chargement terminé). Le support utilise l’attribut <code>onclick="…"</code> dans le HTML ; on préfère <code>addEventListener</code> dans <code>script.js</code> pour séparer HTML et JS.</li>
+<li>Le script doit s’exécuter <b>après</b> les éléments : place-le avant <code>&lt;/body&gt;</code>.</li>
+<li>→ Ici on remplace <code>document.write()</code> (qui efface la page) par la modification du DOM.</li></ul></div>
+<h3>🧪 Laboratoire DOM</h3>
+<div class='card'><select id='act' class='inp'></select> <button class='btn' id='actgo'>▶ Exécuter</button>
+<div class='grid' style='margin-top:12px'><div><small>1. HTML de l’élément ciblé</small><pre id='ahtml'></pre><small>2. Code JavaScript</small><pre id='ajs'></pre></div>
+<div><small>3. La page (la cible s’entoure en orange)</small>
+<div id='dm' style='border:1px solid var(--bd);border-radius:10px;padding:12px;margin-top:4px'>
+<h3 id='d-titre' style='margin:0 0 6px'>Mon titre</h3><p id='d-p' style='margin:0 0 8px;padding:4px'>Survole ou modifie ce paragraphe.</p>
+<img id='d-img' alt='' width='50' height='50'><div id='d-bloc' class='note'>Bloc à masquer</div>
+<ul id='d-menu' style='display:none;margin:6px 0'><li>Accueil</li><li>Cours</li><li>Contact</li></ul>
+<button id='d-cpt' class='btn s'>Clics : 0</button></div></div></div></div>
+<h3>✍️ Atelier : fais réagir la page</h3>
+<div class='card'><p>La page contient <code>#titre</code>, <code>#para</code> et <code>#btn</code>. <b>Défi :</b> au clic sur le bouton, le titre doit contenir « Bravo ».</p>
+<textarea id='ex9' spellcheck='false' style='height:130px'>document.getElementById('btn').addEventListener('click', function () {
+  document.getElementById('titre').textContent = 'Essaie encore';
+});</textarea>
+<p style='margin:10px 0'><button class='btn' id='run9'>▶ Exécuter et tester le clic</button></p>
+<iframe id='out9' sandbox='allow-scripts' title='Résultat'></iframe><div class='note' id='fb9'>Le test clique automatiquement sur le bouton.</div></div>
+<div class='card q' id='q9'></div>
+</section>
+
+<!-- MODULE 10 -->
+<section id='m10' hidden>
+<h2>Module 10 — Mini-projet : gestion des notes</h2>
+<div class='card'><b>Cahier des charges</b>
+<ul><li>Saisir le nom de l’élève et une note ; <b>refuser</b> les notes hors de 0 à 20.</li>
+<li>Stocker les notes dans un <b>tableau</b>, afficher la liste dynamiquement.</li>
+<li>Boutons pour <b>ajouter</b> et <b>supprimer</b> une note.</li>
+<li>Calculer la <b>moyenne</b> (fonction + boucle) et afficher « Admis » si moyenne ≥ 10, sinon « Non admis ».</li>
+<li>Mise en forme dynamique avec CSS (couleur selon le résultat). Trois fichiers : <code>index.html</code>, <code>style.css</code>, <code>script.js</code>.</li></ul>
+<b>Étapes conseillées</b> : 1) la structure HTML → 2) le tableau et <code>noteValide()</code> → 3) l’ajout au clic → 4) l’affichage de la liste → 5) <code>moyenne()</code> et le résultat → 6) la suppression → 7) le style.</div>
+<h3>🔎 La solution en fonctionnement</h3>
+<iframe id='proj' sandbox='allow-scripts' title='Projet' style='height:330px'></iframe>
+<p style='margin:10px 0'><button class='btn' id='loadp'>✏️ Charger dans l’atelier (module 2) pour la modifier</button></p>
+<details class='card'><summary><b>Correction détaillée (essaie d’abord seul !)</b></summary>
+<p><b>index.html</b></p><pre id='sh'></pre><p><b>style.css</b></p><pre id='sc'></pre><p><b>script.js</b></p><pre id='sj'></pre>
+<div class='note'>Points clés : <code>noteValide</code> teste les bornes avec <code>&amp;&amp;</code> ; <code>moyenne</code> parcourt le tableau avec <code>for</code> ; <code>splice(i, 1)</code> supprime ; <code>textContent</code> plutôt que <code>innerHTML</code> pour afficher la saisie.</div></details>
+<div class='card' id='crit'><b>Critères dévaluation</b> (coche quand c’est réussi)<div id='critl'></div><b id='critr'></b></div>
+</section>
+
+<section class="card" id="plan">
+<b>Plan du cours</b>
+<div class="mods" style="margin-top:10px">
+<div><b>3 · Variables</b><br>var/let/const, types, opérateurs, == vs ===</div>
+<div><b>4 · Entrées/sorties</b><br>alert, prompt, console.log, conversions</div>
+<div><b>5 · Conditions</b><br>if/else, switch, organigramme animé</div>
+<div><b>6 · Boucles</b><br>for, while, do…while, visualiseur</div>
+<div><b>7 · Fonctions</b><br>paramètres, return</div>
+<div><b>8 · Tableaux</b><br>indices, length, parcours</div>
+<div><b>9 · DOM</b><br>getElementById, événements</div>
+<div><b>10 · Projet</b><br>Gestion des notes</div>
+</div></section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+let done={};
+try{done=JSON.parse(localStorage.getItem("jslab")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("jslab",JSON.stringify(done))}catch(e){}
+ $("#pb").style.width=(Object.keys(done).filter(k=>k!='d').length/10*100)+"%";
+ document.querySelectorAll("nav button[data-m]").forEach(b=>b.classList.toggle("done",!!done[b.dataset.m]))}
+document.querySelectorAll("nav button[data-m]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ [0,1,2,3,4,5,6,7,8,9,10,11].forEach(i=>$("#m"+i).hidden=b.dataset.m!=i);scrollTo(0,0)});
+
+/* Démo module 1 */
+const H0='<h1 id="titre">Ma première page</h1>\n<p>Je suis une page statique.</p>\n<button id="btn">Clique-moi</button>';
+const C='\n<style>\nbody{font-family:sans-serif;background:#fff7e0;text-align:center}\nh1{color:#e5532d}\nbutton{padding:8px 16px;border-radius:8px}\n</style>';
+const J='\n<script>\ndocument.getElementById("btn").onclick=function(){\n  document.getElementById("titre").textContent="JavaScript a changé ce titre !";\n};\n<\/script>';
+const steps=[
+ [H0,"Étape 1 : le HTML donne la structure. Le bouton existe mais ne fait rien."],
+ [H0+C,"Étape 2 : le CSS change l’apparence (couleurs, police). Toujours aucune réaction."],
+ [H0+C+J,"Étape 3 : JavaScript ajoute le comportement. Clique sur le bouton dans l’aperçu !"]];
+function demo(i){const [c,t]=steps[i];$("#demoCode").textContent=c;$("#demoFrame").srcdoc=c;$("#demoTxt").textContent=t;
+ document.querySelectorAll("#demoTabs button").forEach(b=>b.classList.toggle("on",b.dataset.s==i))}
+document.querySelectorAll("#demoTabs button").forEach(b=>b.onclick=()=>demo(+b.dataset.s));demo(0);
+
+/* Animation navigateur */
+const fl=["📄 Le navigateur reçoit le HTML","🌳 Il construit la page (DOM)","🎨 Il applique le CSS","⚙️ Il rencontre &lt;script&gt; et interprète le JS","🖱️ Il attend les actions de l’utilisateur"];
+function anim(){const f=$("#flow");f.innerHTML="";fl.forEach((t,i)=>setTimeout(()=>{const d=document.createElement("div");d.innerHTML=t;
+ d.style.cssText="padding:8px 12px;border-radius:10px;background:var(--js);color:#1d1600;opacity:0;transition:.5s";f.appendChild(d);requestAnimationFrame(()=>d.style.opacity=1)},i*900))}
+$("#anim").onclick=anim;anim();
+
+/* Quiz */
+function quiz(id,mod,qs){const el=$(id);let h="<b>Test de validation</b>";
+ qs.forEach((q,i)=>{h+=`<div><p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<label><input type="radio" name="${id}${i}" value="${j}"> ${o}</label>`).join("")+"</div>"});
+ el.innerHTML=h+`<p><button class="btn">Vérifier</button> <b class="r"></b></p>`;
+ el.querySelector("button").onclick=()=>{let s=0;qs.forEach((q,i)=>{const c=el.querySelector(`input[name="${id}${i}"]:checked`);if(c&&+c.value==q[2])s++});
+  const ok=s==qs.length;el.querySelector(".r").style.color=ok?"var(--ok)":"var(--ko)";
+  el.querySelector(".r").textContent=ok?"✅ Parfait ! Module validé.":`${s}/${qs.length} — relis la leçon et réessaie.`;
+  log('Quiz '+mod,ok,mod);if(ok){done[mod]=1;save()}}}
+quiz("#q1","1",[["Où s’exécute JavaScript dans une page web classique ?",["Sur le serveur uniquement","Dans le navigateur (côté client)","Dans la carte graphique"],1],
+ ["Quel langage gère le comportement (réaction au clic) ?",["HTML","CSS","JavaScript"],2]]);
+quiz("#q2","2",[["Quelle balise relie un fichier script.js ?",['&lt;script src="script.js"&gt;&lt;/script&gt;','&lt;link href="script.js"&gt;','&lt;js file="script.js"&gt;'],0],
+ ["Où place-t-on en général le script ?",["Avant &lt;html&gt;","Juste avant &lt;/body&gt;","Dans le CSS"],1],
+ ["Quelle instruction écrit dans la console ?",["console.log()","alert.console()","print()"],0]]);
+save();
+
+/* Atelier */
+const D0={html:'<h1 id="titre">Bonjour</h1>\n<p>Page de test.</p>\n<button id="btn">Clique</button>\n<link rel="stylesheet" href="style.css">\n<script src="script.js"><\/script>',
+css:'body{font-family:sans-serif;text-align:center;padding:20px}\nh1{color:#2d7be5}',
+js:'// Ton code ici\nconsole.log("Script chargé");\ndocument.getElementById("btn").onclick=function(){\n  document.getElementById("titre").textContent="Tu as cliqué !";\n};'};
+let F={...D0},cur="html";
+const ed=$("#ed");ed.value=F.html;
+ed.oninput=()=>F[cur]=ed.value;
+ed.onkeydown=e=>{if(e.key=="Tab"){e.preventDefault();const s=ed.selectionStart;ed.setRangeText("  ",s,ed.selectionEnd,"end");F[cur]=ed.value}};
+document.querySelectorAll("#edTabs button").forEach(b=>b.onclick=()=>{F[cur]=ed.value;cur=b.dataset.f;ed.value=F[cur];
+ document.querySelectorAll("#edTabs button").forEach(x=>x.classList.toggle("on",x==b))});
+const hook='<script>(function(){function s(t,m){parent.postMessage({jslab:1,t:t,m:m},"*")}'
++'["log","warn","error"].forEach(function(k){var o=console[k];console[k]=function(){s(k=="log"?"l":"e",[].slice.call(arguments).join(" "));o.apply(console,arguments)}});'
++'window.onerror=function(m,u,l){s("e","❌ Erreur ligne "+l+" : "+m+(/is not defined/.test(m)?"  → variable ou fonction inconnue : vérifie l’orthographe et la casse.":/null/.test(m)?"  → l’élément n’existe pas encore : place le script en fin de body, et vérifie l’id.":""));return true}})()<\/script>';
+function run(){F[cur]=ed.value;$("#con").innerHTML="";
+ let h=F.html.replace(/<link[^>]*style\.css[^>]*>/i,"<style>"+F.css+"</style>").replace(/<script[^>]*src=["']script\.js["'][^>]*>\s*<\/script>/i,()=>"<script>"+F.js.replace(/<\/script>/gi,"<\\/script>")+"<\/script>");
+ const linked=/style\.css/.test(F.html),jsl=/script\.js/.test(F.html);
+ $("#chk").innerHTML=(linked?"":"⚠️ Ton HTML ne contient pas <code>&lt;link rel=\"stylesheet\" href=\"style.css\"&gt;</code> : le CSS n’est pas appliqué. ")+(jsl?"":"⚠️ Il manque <code>&lt;script src=\"script.js\"&gt;&lt;/script&gt;</code> : ton JS ne s’exécute pas. ")||"";
+ $("#out").srcdoc=hook+h;
+ setTimeout(()=>{const t=($("#out").srcdoc.includes("Bravo !")),c=$("#con").textContent.includes("Script chargé");},0)}
+addEventListener("message",e=>{const d=e.data;if(!d||!d.jslab)return;const l=document.createElement("div");l.className=d.t;l.textContent=(d.t=="l"?"› ":"")+d.m;$("#con").appendChild(l);
+ if(/Bravo !/.test(F.js)&&/Script chargé/.test($("#con").textContent)&&!done.d){done.d=1;$("#chk").textContent="🏅 Défi réussi : titre « Bravo ! » et message en console."}});
+$("#run").onclick=run;$("#reset").onclick=()=>{F={...D0};ed.value=F[cur];run()};run();
+/* Module 3 */
+function parseV(r){const t=r.trim();if(t=="")return undefined;if(t=="true")return true;if(t=="false")return false;
+ if(/^(["']).*\1$/.test(t))return t.slice(1,-1);if(!isNaN(t))return Number(t);return t}
+function box3(){const v=parseV($("#v3in").value);
+ $("#v3box").innerHTML=`<div style="display:inline-block;border:3px solid var(--js);border-radius:12px;padding:10px 22px;text-align:center"><small style="color:var(--mu)">let x =</small><br><b style="font-size:26px">${v===undefined?"undefined":typeof v=="string"?'"'+v.replace(/</g,"&lt;")+'"':v}</b><br><span class="tag j">${typeof v}</span></div>`}
+$("#v3in").oninput=box3;box3();
+function ops3(){const x=$("#v3x").value;
+ $("#v3out").textContent='x = "'+x+'"  (typeof : '+typeof x+')\n\nx + 3            → '+JSON.stringify(x+3)+'   (concaténation)\nNumber(x) + 3    → '+(Number(x)+3)+'   (addition)\nx == 3           → '+(x==3)+'\nx === 3          → '+(x===3)+'   (types différents)\nNumber(x) === 3  → '+(Number(x)===3)}
+$("#v3x").oninput=ops3;ops3();
+quiz("#q3","3",[["Que vaut <code>\"3\" + 4</code> ?",["7","\"34\"","Erreur"],1],["<code>3 === \"3\"</code> vaut :",["true","false"],1],["Quelle déclaration interdit de réaffecter la variable ?",["let","const","var"],1]]);
+/* Module 4 */
+function sim4(){const a=$("#p1").value,b=$("#p2").value;
+ $("#pout").textContent='a = "'+a+'", b = "'+b+'"  → deux chaînes\n\na + b                → '+JSON.stringify(a+b)+'\nNumber(a)+Number(b)  → '+(Number(a)+Number(b))+'\nparseInt(a) * parseInt(b) → '+(parseInt(a)*parseInt(b))}
+$("#p1").oninput=$("#p2").oninput=sim4;sim4();
+let tries4=0;
+$("#ck4").onclick=()=>{const f=$("#fb4");let fn;
+ try{fn=new Function($("#ex4").value+"\n;return typeof somme==='function'?somme:null")()}catch(e){f.innerHTML="❌ Erreur de syntaxe : "+e.message+". Vérifie accolades et parenthèses.";return}
+ if(!fn){f.innerHTML="❌ La fonction <code>somme</code> est introuvable.";return}
+ tries4++;
+ for(const [a,b,r] of [["3","4",7],["10","2.5",12.5],["0","0",0]]){let o;try{o=fn(a,b)}catch(e){f.innerHTML="❌ Erreur à l’exécution : "+e.message;return}
+  if(o===r)continue;
+  log('somme',false);
+  let h=`❌ somme("${a}", "${b}") devrait donner ${r}, mais donne ${typeof o=="string"?JSON.stringify(o):o}.<br>`;
+  if(typeof o=="string")h+="💡 Indice : le résultat est du texte. Avec deux chaînes, <code>+</code> les colle bout à bout. Convertis d’abord avec <code>Number()</code>.";
+  else if(o===undefined)h+="💡 Indice : ta fonction ne retourne rien. <code>console.log</code> affiche, mais seul <code>return</code> renvoie une valeur.";
+  else h+="💡 Indice : vérifie l’opération effectuée sur les deux nombres convertis.";
+  if(tries4>=3)h+="<br><b>Correction :</b> <code>return Number(a) + Number(b);</code>";
+  f.innerHTML=h;return}
+ log('somme',true);f.innerHTML="✅ Bravo ! Tous les tests passent (3/3) — plusieurs écritures sont acceptées (<code>Number</code>, <code>parseFloat</code>, <code>+a + +b</code>…).";}
+quiz("#q4","4",[["<code>prompt()</code> renvoie :",["Un nombre","Toujours une chaîne","Un booléen"],1],["Quelle fonction convertit \"12.2\" en 12 ?",["parseInt","parseFloat","toString"],0],["Pour afficher dans la console :",["alert()","console.log()","prompt()"],1]]);
+/* Exécution isolée dans un Worker (détecte les boucles infinies) */
+function runT(code,name,tests,cb){const src=`onmessage=e=>{try{const f=new Function(e.data.code+'\\n;return typeof '+e.data.name+"==='function'?"+e.data.name+':null')();if(!f){postMessage({err:'introuvable'});return}postMessage({res:e.data.tests.map(t=>{try{return {o:f(...t[0])}}catch(x){return {e:x.message}}})})}catch(x){postMessage({err:x.message})}}`;
+ try{const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+  const tm=setTimeout(()=>{w.terminate();cb({loop:1})},1500);
+  w.onmessage=e=>{clearTimeout(tm);w.terminate();cb(e.data)};w.onerror=e=>{clearTimeout(tm);cb({err:e.message})};w.postMessage({code,name,tests})}
+ catch(x){try{const f=new Function(code+'\n;return typeof '+name+"==='function'?"+name+':null')();cb(f?{res:tests.map(t=>({o:f(...t[0])}))}:{err:'introuvable'})}catch(e){cb({err:e.message})}}}
+function grade(el,fb,name,tests,hint,corr,st){runT($(el).value,name,tests,d=>{const f=$(fb);
+ if(d.loop){f.innerHTML='❌ Boucle infinie détectée (plus de 1,5 s). 💡 Quelle variable doit changer à chaque tour pour que la condition devienne fausse ?';return}
+ if(d.err){f.innerHTML=d.err=='introuvable'?`❌ La fonction <code>${name}</code> est introuvable.`:'❌ Erreur : '+d.err;return}
+ st.n++;
+ for(let i=0;i<tests.length;i++){const r=d.res[i],exp=tests[i][1];if(r.e){f.innerHTML='❌ Erreur à l’exécution : '+r.e;return}
+  if(r.o!==exp){log(name,false);f.innerHTML=`❌ ${name}(${tests[i][0].map(a=>JSON.stringify(a)).join(', ')}) devrait donner ${JSON.stringify(exp)}, mais donne ${JSON.stringify(r.o)}.<br>💡 ${hint(r.o,exp)}`+(st.n>=3?`<br><b>Correction :</b> <code>${corr}</code>`:'');return}}
+ log(name,true);f.innerHTML=`✅ Bravo ! ${tests.length}/${tests.length} tests réussis (toute écriture correcte est acceptée).`})}
+/* Module 5 */
+const conds=[n=>n<0,n=>n%2===0,n=>n>=10];
+function fcRun(){const n=+$('#fn').value,i=$('#fc').selectedIndex,v=conds[i](n),ids=['f0','f1',v?'f2':'f3','f4'];
+ ['f0','f1','f2','f3','f4'].forEach(x=>$('#'+x).classList.remove('hit'));
+ $('#f1').textContent='Test : '+$('#fc').value+' avec nombre = '+n;
+ $('#f4').textContent='Résultat';
+ ids.forEach((x,k)=>setTimeout(()=>{$('#'+x).classList.add('hit');if(k==3)$('#f4').textContent='Condition '+(v?'VRAIE':'FAUSSE')+' → chemin '+(v?'if':'else')},k*800))}
+$('#fgo').onclick=fcRun;
+let st5={n:0},st6={n:0};
+$('#ck5').onclick=()=>grade('#ex5','#fb5','plusGrand',[[[3,9,5],9],[[10,2,7],10],[[1,2,3],3],[[-1,-5,-3],-1]],(o)=>o===undefined?'Ta fonction ne retourne rien : utilise return.':'Compare les valeurs avec if / else if, ou utilise Math.max.','return Math.max(a, b, c);',st5);
+quiz('#q5','5',[['Que vaut <code>5 > 3 && 2 > 4</code> ?',['true','false'],1],['Quel opérateur teste valeur ET type ?',['==','===','='],1],['Dans un switch, que fait break ?',['Quitte le bloc','Relance le switch','Ignore le case'],0]]);
+/* Module 6 */
+let rows=[],shown=0;
+function trace(){const t=$('#lt').value,s=+$('#ls').value,L=+$('#ll').value,fg=$('#lf').checked;let i=s,r=[],n=0;
+ const body=()=>{r.push(`tour ${++n} │ i = ${i} │ exécute : afficher ${i}${fg?'':'  puis i++'}`);if(!fg)i++};
+ if(t=='do'){while(r.length<20){body();const c=i<L;r.push(`test  │ ${i} < ${L} → ${c}`);if(!c)break}}
+ else while(r.length<20){const c=i<L;r.push(`test  │ ${i} < ${L} → ${c}`);if(!c)break;body()}
+ return r}
+function lshow(){const t=$('#lt').value,s=$('#ls').value,L=$('#ll').value,fg=$('#lf').checked,inc=fg?'':'i++';
+ $('#lcode').textContent=t=='for'?`for (let i = ${s}; i < ${L}; ${inc}) {\n  console.log(i);${fg?'':''}\n}`:t=='while'?`let i = ${s};\nwhile (i < ${L}) {\n  console.log(i);${fg?'':'\n  i++;'}\n}`:`let i = ${s};\ndo {\n  console.log(i);${fg?'':'\n  i++;'}\n} while (i < ${L});`;
+ $('#ltr').textContent=rows.slice(0,shown).join('\n')||'(clique sur Étape suivante)';
+ const last=shown>=rows.length;
+ $('#lmsg').innerHTML=last&&rows.length>=20?'⚠️ <b>Boucle infinie</b> : <code>i</code> ne change jamais, donc la condition ne devient jamais fausse. Il faut modifier la variable de contrôle dans la boucle.':last?`Fin de la boucle après ${rows.filter(x=>x.startsWith('tour')).length} tour(s).`:'';}
+function lrst(){rows=trace();shown=0;lshow()}
+['#lt','#ls','#ll','#lf'].forEach(x=>$(x).onchange=lrst);
+$('#lnext').onclick=()=>{if(shown<rows.length)shown++;lshow()};$('#lall').onclick=()=>{shown=rows.length;lshow()};$('#lrst').onclick=lrst;lrst();
+$('#dice').onclick=()=>{const c=[0,0,0,0,0,0,0];let t=0;while(c[6]<10){c[Math.floor(Math.random()*6)+1]++;t++}
+ $('#dout').textContent=`${t} lancers\n`+[1,2,3,4,5,6].map(k=>`nombre de ${k} : ${c[k]}`).join('\n')};
+$('#ck6').onclick=()=>grade('#ex6','#fb6','moyenne',[[[[10,20]],15],[[[12]],12],[[[8,12,16]],12]],(o,e)=>typeof o=='number'&&o>e?'Tu retournes la somme : il faut la diviser par le nombre de notes (notes.length).':'Vérifie le calcul final.','return somme / notes.length;',st6);
+quiz('#q6','6',[['Quelle boucle s’exécute toujours au moins une fois ?',['for','while','do…while'],2],['Combien de tours fait <code>for (let i=0; i<3; i++)</code> ?',['2','3','4'],1],['Que se passe-t-il si on oublie i++ dans un while (i < 5) ?',['Boucle infinie','Rien','Erreur de syntaxe'],0]]);
+/* Module 7 */
+const FN=[['x + y',(a,b)=>a+b],['x * y',(a,b)=>a*b],['x > y ? x : y',(a,b)=>a>b?a:b]];
+$('#fbx').onclick=()=>{const a=+$('#fa').value,b=+$('#fb').value,k=+$('#fsel').value;
+ ['b0','b1','b2'].forEach(x=>{$('#'+x).classList.remove('hit')});
+ $('#b0').textContent='Entrées';$('#b1').textContent='Traitement';$('#b2').textContent='Sortie';
+ [['b0','Entrées : '+a+', '+b],['b1','Traitement : '+FN[k][0]],['b2','Sortie : '+FN[k][1](a,b)]].forEach((s,i)=>setTimeout(()=>{$('#'+s[0]).textContent=s[1];$('#'+s[0]).classList.add('hit')},i*800))};
+$('#r1').onclick=()=>$('#rout').textContent='5  ← affiché dans la console\nr vaut : undefined  (la fonction ne retourne rien)';
+$('#r2').onclick=()=>$('#rout').textContent='(rien d’affiché)\nr vaut : 5  (on peut le réutiliser : r * 2 → 10)';
+const st={};['7a','7b','8a','8b'].forEach(k=>st[k]={n:0});
+const hv=(o)=>o===undefined?'Ta fonction ne retourne rien : à l’intérieur, utilise return (console.log affiche mais ne renvoie rien).':null;
+$('#ck7a').onclick=()=>grade('#ex7a','#fb7a','aire',[[[3,4],12],[[10,2.5],25],[[0,5],0]],(o)=>hv(o)||'Vérifie ton calcul : aire = l * L.','return l * L;',st['7a']);
+$('#ck7b').onclick=()=>grade('#ex7b','#fb7b','noteValide',[[[12],true],[[0],true],[[20],true],[[21],false],[[-1],false]],(o)=>hv(o)||'Attention aux bornes : 0 et 20 sont valides (>= et <=). Combine les deux tests avec &&.','return n >= 0 && n <= 20;',st['7b']);
+quiz('#q7','7',[['Dans <code>addition(5, 10)</code>, 5 et 10 sont :',['des paramètres','des arguments','des variables locales'],1],['Que vaut r après <code>let r = f()</code> si f n’a que console.log ?',['La valeur affichée','undefined','0'],1],['Une variable déclarée dans une fonction est :',['globale','locale','constante'],1]]);
+/* Module 8 */
+let tab=[12,8,15,8],hi=-1,tsum=null;
+function rT(msg){$('#tcells').innerHTML=tab.map((v,i)=>`<div class='fn ${i==hi?'hit':''}' style='min-width:56px'><small>[${i}]</small><br><b>${v}</b></div>`).join('')||'<i>tableau vide</i>';
+ $('#tcode').textContent=`tab = [${tab.join(', ')}]   // length = ${tab.length}`+(msg?'\n'+msg:'')}
+const TV=()=>+$('#tv').value,TI=()=>+$('#ti').value,okI=i=>Number.isInteger(i)&&i>=0&&i<tab.length;
+$('#tpush').onclick=()=>{hi=tab.length;tab.push(TV());rT(`tab.push(${TV()});`)};
+$('#tset').onclick=()=>{if(!okI(TI())){hi=-1;rT(`⚠️ L’indice ${TI()} n’existe pas : indices valides 0 à ${tab.length-1}.`);return}hi=TI();tab[hi]=TV();rT(`tab[${hi}] = ${TV()};`)};
+$('#tdel').onclick=()=>{if(!okI(TI())){rT(`⚠️ L’indice ${TI()} n’existe pas.`);return}tab.splice(TI(),1);hi=-1;rT(`tab.splice(${TI()}, 1);`)};
+$('#tpop').onclick=()=>{tab.pop();hi=-1;rT('tab.pop();')};
+$('#tloop').onclick=()=>{let s=0;tab.forEach((v,i)=>setTimeout(()=>{hi=i;s+=v;rT(`i = ${i} → tab[i] = ${v} → somme = ${s}`)},i*700));
+ setTimeout(()=>{hi=-1;rT(`Fin : somme = ${s}, moyenne = ${tab.length?s/tab.length:'—'}, max = ${Math.max(...tab)}, min = ${Math.min(...tab)}`)},tab.length*700)};
+rT();
+$('#ck8a').onclick=()=>grade('#ex8a','#fb8a','maximum',[[[[3,9,5]],9],[[[-4,-2,-8]],-2],[[[7]],7]],(o)=>o===0?'Si toutes les valeurs sont négatives, 0 reste le « maximum » : initialise max avec tab[0].':'Compare chaque élément au maximum courant.','let max = tab[0]; … (reste identique)',st['8a']);
+$('#ck8b').onclick=()=>grade('#ex8b','#fb8b','compter',[[[[1,2,1],1],2],[[[5,5,5],5],3],[[[1,2],9],0]],(o)=>'Parcours le tableau avec for et ajoute 1 à n quand tab[i] === valeur.','for (let i = 0; i < tab.length; i++) { if (tab[i] === valeur) n++; } return n;',st['8b']);
+quiz('#q8','8',[['Quel est l’indice du 1er élément ?',['0','1','-1'],0],['<code>[4,7,9].length</code> vaut :',['2','3','9'],1],['Quelle méthode ajoute à la fin ?',['push','pop','splice'],0]]);
+/* Module 9 */
+const svgI=c=>"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Ccircle cx='25' cy='25' r='23' fill='%23"+c+"'/%3E%3C/svg%3E";
+$('#d-img').src=svgI('e5532d');let cpt=0,tg={};
+const ACT=[
+ ['Changer le texte (textContent)','d-titre',"<h3 id='titre'>Mon titre</h3>","document.getElementById('titre').textContent = 'Titre modifié !';",()=>{tg.t=!tg.t;$('#d-titre').textContent=tg.t?'Titre modifié !':'Mon titre'}],
+ ['Changer la couleur (style)','d-p',"<p id='para'>…</p>","document.getElementById('para').style.color = 'red';",()=>{tg.c=!tg.c;$('#d-p').style.color=tg.c?'#d6334a':''}],
+ ['Masquer / afficher','d-bloc',"<div id='bloc'>…</div>","const b = document.getElementById('bloc');\nb.style.display = (b.style.display === 'none') ? 'block' : 'none';",()=>{const b=$('#d-bloc');b.style.display=b.style.display==='none'?'block':'none'}],
+ ['Changer une image (src)','d-img',"<img id='img' src='rond-rouge.png'>","document.getElementById('img').src = 'rond-bleu.png';",()=>{tg.i=!tg.i;$('#d-img').src=svgI(tg.i?'2d7be5':'e5532d')}],
+ ['Menu interactif (afficher/masquer)','d-menu',"<ul id='menu'>…</ul>","const m = document.getElementById('menu');\nm.style.display = (m.style.display === 'none') ? 'block' : 'none';",()=>{const m=$('#d-menu');m.style.display=m.style.display==='none'?'block':'none'}],
+ ['Compteur de clics','d-cpt',"<button id='cpt'>Clics : 0</button>","let compteur = 0;\nbtn.addEventListener('click', function () {\n  compteur++;\n  btn.textContent = 'Clics : ' + compteur;\n});",()=>{cpt++;$('#d-cpt').textContent='Clics : '+cpt}],
+ ['Événement de survol (mouseover)','d-p',"<p id='para'>…</p>","para.addEventListener('mouseover', function () {\n  para.style.background = 'yellow';\n});\npara.addEventListener('mouseout', function () {\n  para.style.background = '';\n});",()=>{const p=$('#d-p');if(!p.dataset.on){p.dataset.on=1;p.onmouseover=()=>p.style.background='#ffe97a';p.onmouseout=()=>p.style.background=''}}]];
+$('#act').innerHTML=ACT.map((a,i)=>`<option value='${i}'>${a[0]}</option>`).join('');
+function showA(){const a=ACT[+$('#act').value];$('#ahtml').textContent=a[2];$('#ajs').textContent=a[3]}
+$('#act').onchange=showA;showA();
+$('#actgo').onclick=()=>{const a=ACT[+$('#act').value],el=$('#'+a[1]);a[4]();el.style.outline='3px solid var(--js)';setTimeout(()=>el.style.outline='',1200)};
+$('#d-cpt').onclick=()=>{if(+$('#act').value!=5){cpt++;$('#d-cpt').textContent='Clics : '+cpt}};
+$('#run9').onclick=()=>{const code=$('#ex9').value.replace(/<\/script>/gi,'');
+ $('#out9').srcdoc=hook+"<h1 id='titre'>Mon titre</h1><p id='para'>Un paragraphe.</p><button id='btn'>Clique</button><script>"+code+"<\/script><script>try{document.getElementById('btn').click();parent.postMessage({jsdom:1,t:document.getElementById('titre').textContent},'*')}catch(e){}<\/script>"};
+addEventListener('message',e=>{const d=e.data;if(!d||!d.jsdom)return;$('#fb9').innerHTML=/bravo/i.test(d.t)?"✅ Bravo ! Après le clic, le titre vaut « "+d.t.replace(/</g,'&lt;')+" ».":"❌ Après le clic, le titre vaut « "+d.t.replace(/</g,'&lt;')+" ». 💡 Modifie le texte affecté à <code>textContent</code> pour qu’il contienne « Bravo »."});
+quiz('#q9','9',[['Quelle instruction sélectionne l’élément d’id "titre" ?',['document.getElementById("titre")','document.titre','select("#titre")'],0],['Pour masquer un bloc :',['bloc.style.display = "none"','bloc.hide()','bloc.src = "none"'],0],['Quel événement correspond au survol ?',['click','mouseover','load'],1]]);
+/* Module 10 */
+const LNK="<link rel='stylesheet' href='style.css'>",SCR="<script src='script.js'><\/script>";
+const SOL={html:"<h1>Notes de <span id='nom'>l’élève</span></h1>\n<input id='eleve' placeholder='Nom'>\n<input id='note' type='number' placeholder='Note 0-20'>\n<button id='add'>Ajouter</button>\n<p id='msg'></p>\n<ul id='liste'></ul>\n<p>Moyenne : <b id='moy'>—</b></p>\n<p id='res'></p>\n"+LNK+"\n"+SCR,
+css:"body{font-family:sans-serif;padding:14px}\n#res{font-weight:bold;padding:6px 10px;border-radius:8px;display:inline-block}\n#res.ok{background:#c9f2d9;color:#0b5c32}\n#res.ko{background:#fcd3d9;color:#8a1426}\n#msg{color:#d6334a}\nli button{margin-left:6px}",
+js:"let notes = [];\nconst liste = document.getElementById('liste');\nconst msg = document.getElementById('msg');\n\nfunction noteValide(n) {\n  return !isNaN(n) && n >= 0 && n <= 20;\n}\nfunction moyenne(t) {\n  let somme = 0;\n  for (let i = 0; i < t.length; i++) { somme += t[i]; }\n  return somme / t.length;\n}\nfunction afficher() {\n  liste.innerHTML = '';\n  notes.forEach((n, i) => {\n    const li = document.createElement('li');\n    li.textContent = n;\n    const b = document.createElement('button');\n    b.textContent = '✖';\n    b.onclick = () => { notes.splice(i, 1); afficher(); };\n    li.appendChild(b);\n    liste.appendChild(li);\n  });\n  const res = document.getElementById('res');\n  if (notes.length === 0) {\n    document.getElementById('moy').textContent = '—';\n    res.textContent = ''; res.className = '';\n    return;\n  }\n  const m = moyenne(notes);\n  document.getElementById('moy').textContent = m.toFixed(2);\n  if (m >= 10) { res.textContent = 'Admis'; res.className = 'ok'; }\n  else { res.textContent = 'Non admis'; res.className = 'ko'; }\n}\ndocument.getElementById('add').addEventListener('click', function () {\n  const v = document.getElementById('note').value;\n  document.getElementById('nom').textContent = document.getElementById('eleve').value || 'l’élève';\n  if (v === '' || !noteValide(Number(v))) { msg.textContent = 'Note invalide (0 à 20).'; return; }\n  msg.textContent = '';\n  notes.push(Number(v));\n  document.getElementById('note').value = '';\n  afficher();\n});"};
+function build(f){return f.html.replace(LNK,()=>'<style>'+f.css+'</style>').replace(SCR,()=>'<script>'+f.js+'<\/script>')}
+$('#proj').srcdoc=build(SOL);$('#sh').textContent=SOL.html;$('#sc').textContent=SOL.css;$('#sj').textContent=SOL.js;
+$('#loadp').onclick=()=>{F={html:SOL.html,css:SOL.css,js:SOL.js};cur='html';ed.value=F.html;document.querySelectorAll('#edTabs button').forEach(x=>x.classList.toggle('on',x.dataset.f=='html'));document.querySelector("nav button[data-m='2']").click();run()};
+const CR=['Les 3 fichiers sont liés et le script est externe','Les notes hors de 0 à 20 sont refusées','Les notes sont stockées dans un tableau','La moyenne est calculée par une fonction avec une boucle','Admis / Non admis selon la moyenne','Ajout et suppression de notes fonctionnent','L’affichage et la couleur changent dynamiquement'];
+$('#critl').innerHTML=CR.map(c=>`<label style='display:block'><input type='checkbox'> ${c}</label>`).join('');
+$('#critl').onchange=()=>{const k=[...document.querySelectorAll('#critl input')].filter(x=>x.checked).length;$('#critr').textContent=k+' / '+CR.length+(k==CR.length?' 🎉 Projet validé !':'');if(k==CR.length){done['10']=1;save()}};
+/* Suivi, tableau de bord, mode projecteur */
+let stats={att:[],ex:{}};try{stats=JSON.parse(localStorage.getItem('jslab2'))||stats}catch(e){}
+function log(k,ok,mod){stats.att.push({k:k,ok:ok,t:Date.now()});if(stats.att.length>200)stats.att.shift();if(ok&&!mod)stats.ex[k]=1;try{localStorage.setItem('jslab2',JSON.stringify(stats))}catch(e){}}
+const MN=['Découvrir JavaScript','Insérer JS dans HTML','Variables et types','Entrées / sorties','Conditions','Boucles','Fonctions','Tableaux','DOM et événements','Mini-projet'];
+const EXL=['somme','plusGrand','aire','noteValide','moyenne','maximum','compter'];
+function dash(){
+ const nd=MN.filter((m,i)=>done[i+1]).length,ne=EXL.filter(k=>stats.ex[k]).length,pct=Math.round(nd/10*100);
+ const nxt=MN.findIndex((m,i)=>!done[i+1]);
+ const fails=k=>stats.att.filter(a=>a.k==k&&!a.ok).length;
+ const rec=[];EXL.forEach(k=>{if(!stats.ex[k]&&fails(k)>0)rec.push(`Reprends l’exercice <code>${k}</code> (${fails(k)} essai(s) raté(s)). Relis la leçon et utilise les indices.`)});
+ MN.forEach((m,i)=>{if(!done[i+1]&&fails('Quiz '+(i+1))>0)rec.push(`Relis le module ${i+1} (${m}) avant de repasser son test.`)});
+ if(!rec.length)rec.push(nxt<0?'Tout est validé : invente tes propres variantes du projet !':`Continue avec le module ${nxt+1} : ${MN[nxt]}.`);
+ const B=[['Premier pas','🐣',done[1]],['Codeur','💻',ne>=3],['Logicien','🧠',done[5]],['Boucleur','🔁',done[6]],['Fonctionnaire','⚙️',done[7]],['Maître du DOM','🌳',done[9]],['Persévérant','💪',stats.att.length>=10],['Diplômé','🎓',nd==10]];
+ const hist=stats.att.slice(-12).reverse().map(a=>`<tr><td>${new Date(a.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</td><td>${a.k}</td><td>${a.ok?'✅':'❌'}</td></tr>`).join('');
+ $('#dash').innerHTML=`<div class='card'><b>Progression générale : ${pct} %</b> (${nd}/10 modules validés, ${ne}/${EXL.length} exercices réussis)<div class='bar' style='margin:8px 0'><i style='width:${pct}%'></i></div>
+ ${nxt<0?'':`<button class='btn' id='resume'>▶ Reprendre au module ${nxt+1}</button>`}</div>
+ <div class='card'><b>Modules</b><div class='mods' style='margin-top:8px'>${MN.map((m,i)=>`<div>${done[i+1]?'✅':'⬜'} <b>${i+1}</b> ${m}</div>`).join('')}</div></div>
+ <div class='card'><b>Badges</b><div class='mods' style='margin-top:8px'>${B.map(b=>`<div style='${b[2]?'':'opacity:.35'}'>${b[1]} <b>${b[0]}</b></div>`).join('')}</div></div>
+ <div class='card'><b>Recommandations de révision</b><ul>${rec.map(r=>'<li>'+r+'</li>').join('')}</ul></div>
+ <div class='card'><b>Historique des tentatives</b><table style='width:100%;margin-top:6px'>${hist||'<tr><td>Aucune tentative pour l’instant.</td></tr>'}</table></div>
+ <button class='btn s' id='rst'>Réinitialiser ma progression</button>`;
+ const rs=$('#resume');if(rs)rs.onclick=()=>document.querySelector(`nav button[data-m='${nxt+1}']`).click();
+ $('#rst').onclick=()=>{if($('#rst').dataset.s){done={};stats={att:[],ex:{}};try{localStorage.removeItem('jslab');localStorage.removeItem('jslab2')}catch(e){}save();dash()}else{$('#rst').dataset.s=1;$('#rst').textContent='Cliquer encore pour confirmer'}}}
+document.querySelector("nav button[data-m='0']").addEventListener('click',dash);
+$('#proj-btn').onclick=()=>document.body.classList.toggle('proj');
+/* Assistant pédagogique déterministe */
+const KB=[
+{k:/prompt|conver|parseint|parsefloat|number[(]|concat|"34"/,t:'prompt',m:4,a:'<code>prompt()</code> renvoie <b>toujours une chaîne</b>. Avec <code>+</code>, JavaScript concatène : <code>"3"+"4"</code> donne <code>"34"</code>. Convertis avec <code>Number()</code>, <code>parseInt()</code> (entier) ou <code>parseFloat()</code> (décimal).',e:'let a = Number(prompt("Un nombre ?"));\nconsole.log(a + 1);',x:'Demande deux nombres et affiche leur produit.'},
+{k:/===|==|compar|[eé]gal/,t:'comparaison',m:3,a:'<code>==</code> compare la valeur en convertissant les types ; <code>===</code> compare valeur <b>et</b> type. Préfère toujours <code>===</code>.',e:'console.log(3 == "3");   // true\nconsole.log(3 === "3");  // false',x:'Prédis le résultat de <code>0 == false</code> puis <code>0 === false</code>.'},
+{k:/undefined|not defined|nan|erreur|bug|marche pas/,t:'erreurs',m:2,a:'Ouvre la console (F12) : elle donne la ligne de l’erreur. <code>is not defined</code> = nom inconnu (faute de frappe ou de casse). <code>undefined</code> = variable sans valeur ou fonction sans <code>return</code>. <code>NaN</code> = calcul sur du texte non converti.',e:'let nom = "Eva";\nconsole.log(Nom);   // ReferenceError : Nom is not defined (casse !)',x:'Corrige : <code>let n = prompt("?"); console.log(n * "a");</code>'},
+{k:/boucle|for|while|infini|it[eé]r/,t:'boucles',m:6,a:'<code>for</code> : nombre de tours connu. <code>while</code> : teste avant, peut ne jamais s’exécuter. <code>do…while</code> : teste après, au moins un tour. Boucle infinie = la variable de la condition ne change jamais.',e:'for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}',x:'Affiche les multiples de 5 jusqu’à 50 avec un while.'},
+{k:/fonction|function|return|param|argument/,t:'fonctions',m:7,a:'Une fonction est un bloc nommé réutilisable. Les <b>paramètres</b> sont dans la déclaration, les <b>arguments</b> dans l’appel. <code>return</code> renvoie une valeur ; <code>console.log</code> ne fait qu’afficher.',e:'function double(x) { return x * 2; }\nlet r = double(4);   // 8',x:'Écris <code>carre(n)</code> qui retourne n au carré.'},
+{k:/tableau|array|indice|length|push|splice/,t:'tableaux',m:8,a:'Un tableau range plusieurs valeurs. Les indices commencent à 0 ; le dernier est <code>length - 1</code>. <code>push</code> ajoute, <code>pop</code> retire le dernier, <code>splice(i,1)</code> retire l’élément i.',e:'let t = [4, 8, 15];\nconsole.log(t[0], t.length);  // 4 3\nt.push(16);',x:'Calcule la somme d’un tableau avec une boucle for.'},
+{k:/dom|getelementbyid|textcontent|innerhtml|style|clic|click|v[eé]nement|addeventlistener|afficher sur la page/,t:'dom',m:9,ap:1,a:'Le DOM est l’arbre des éléments de la page. On sélectionne avec <code>document.getElementById("id")</code> puis on modifie <code>textContent</code> ou <code>style</code>. On réagit avec <code>addEventListener("click", fonction)</code>.',e:'const t = document.getElementById("titre");\nt.style.color = "red";',x:'Fais changer la couleur d’un paragraphe au clic sur un bouton.'},
+{k:/write|document[.]write/,t:'write',m:2,a:'<code>document.write()</code> sert aux essais : appelé après le chargement, il efface toute la page. En projet, modifie plutôt le DOM (<code>textContent</code>).',e:'document.getElementById("res").textContent = "Bonjour";',x:'Affiche ton prénom dans un paragraphe avec textContent.'},
+{k:/if|else|condition|switch|si /,t:'conditions',m:5,a:'<code>if (condition) { … } else { … }</code> choisit un chemin. La condition vaut <code>true</code> ou <code>false</code>. Combine avec <code>&amp;&amp;</code> (ET), <code>||</code> (OU), <code>!</code> (NON). <code>switch</code> teste des égalités.',e:'if (note >= 0 && note <= 20) {\n  console.log("valide");\n}',x:'Dis si un nombre est pair avec <code>%</code>.'},
+{k:/var|let|const|variable|d[eé]clar|type|string|boolean/,t:'variables',m:3,a:'Une variable est une boîte nommée. <code>let</code> : modifiable ; <code>const</code> : fixe ; <code>var</code> : ancienne forme. La casse compte. Le type (Number, String, Boolean) est dynamique.',e:'let age = 15;\nage = 16;\nconst PI = 3.14;',x:'Que vaut <code>typeof "5"</code> ? Et <code>typeof 5</code> ?'},
+{k:/script|balise|externe|interne|fichier|html|css|console/,t:'script',m:2,a:'Interne : code entre <code>&lt;script&gt;</code> et <code>&lt;/script&gt;</code>. Externe : <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code> (recommandé), placé juste avant <code>&lt;/body&gt;</code>. La console (F12) sert à tester.',e:'<script src="script.js"><\/script>',x:'Crée les 3 fichiers index.html, style.css, script.js et relie-les.'}];
+const HINTS={2:['Quel élément doit changer ? Repère son id dans le HTML.','Utilise <code>document.getElementById("titre").textContent = "…";</code>','Le script doit venir après le &lt;h1&gt; : place-le avant &lt;/body&gt;.'],
+3:['Compare ce que renvoie un champ de texte (une chaîne) avec un nombre.','Teste <code>x + 3</code> puis <code>Number(x) + 3</code>.','<code>===</code> exige le même type : "3" === 3 est faux.'],
+4:['Que renvoie <code>prompt()</code> comme type ?','Convertis chaque entrée avec <code>Number(a)</code> avant d’additionner.','<code>return Number(a) + Number(b);</code> (dernière étape : essaie d’abord !).'],
+5:['Compare a à b, puis le gagnant à c.','<code>if (a >= b &amp;&amp; a >= c) { return a; }</code> pour le premier cas.','Il reste deux cas : b est le plus grand, sinon c.'],
+6:['Quelle variable doit changer à chaque tour ?','Pour la moyenne : somme des valeurs, puis division.','Divise la somme par <code>notes.length</code> après la boucle.'],
+7:['Une fonction qui <b>affiche</b> ne renvoie rien : utilise return.','Pour noteValide : deux conditions à combiner.','<code>n >= 0 &amp;&amp; n <= 20</code> : 0 et 20 sont valides.'],
+8:['Pour le maximum, par quelle valeur initialiser ?','Pars de <code>tab[0]</code>, pas de 0.','Pour compter : <code>if (tab[i] === valeur) { n++; }</code> dans la boucle.'],
+9:['Repère l’id de l’élément à modifier.','Dans le gestionnaire de clic, modifie <code>textContent</code> du titre.','Écris "Bravo !" dans cette affectation.'],
+10:['Commence par la structure HTML et le tableau notes.','Écris et teste noteValide() et moyenne() séparément.','Dans afficher(), reconstruis la liste à partir du tableau à chaque changement.']};
+const RULES=[[/^[ \t]*[/][/]/,'commentaire (ignoré par JavaScript)'],[/^[ \t]*(let|const|var)[ ]+([A-Za-z_0-9]+)/,'déclare la variable « $2 » et lui donne une valeur'],[/^[ \t]*function[ ]+([A-Za-z_0-9]+)[ ]*[(]([^)]*)/,'déclare la fonction « $1 » (paramètres : $2)'],[/else[ ]+if/,'sinon, teste une autre condition'],[/else/,'sinon (cas contraire)'],[/^[ \t]*if[ ]*[(]/,'teste la condition : le bloc ne s’exécute que si elle est vraie'],[/^[ \t]*for[ ]*[(]/,'boucle for : initialisation ; condition ; incrémentation'],[/^[ \t]*while[ ]*[(]/,'boucle while : répète tant que la condition est vraie'],[/^[ \t]*[}][ ]*while/,'fin du do…while : test de la condition'],[/^[ \t]*do[ ]*[{]/,'boucle do…while : le bloc s’exécute au moins une fois'],[/return/,'retourne une valeur et quitte la fonction'],[/console[.]log/,'affiche dans la console'],[/alert[(]/,'ouvre une boîte de dialogue'],[/prompt[(]/,'demande une saisie (réponse = chaîne)'],[/Number[(]|parseInt|parseFloat/,'convertit en nombre'],[/getElementById/,'sélectionne un élément de la page par son id'],[/addEventListener|onclick/,'réagit à un événement'],[/[.]push[(]/,'ajoute une valeur à la fin du tableau'],[/[.]splice[(]/,'retire des éléments du tableau'],[/textContent|innerHTML/,'modifie le contenu d’un élément'],[/[.]style[.]/,'modifie le style CSS d’un élément'],[/[+][+]|[-][-]|[+]=|-=/,'incrémente ou décrémente une variable'],[/^[ \t]*[}][ ;]*$/,'ferme un bloc de code']];
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function say(h,u){const d=document.createElement('div');d.className='bm'+(u?' u':'');d.innerHTML=h;$('#blog').appendChild(d);$('#blog').scrollTop=1e9}
+function explain(c){const L=c.split('\n').filter(l=>l.trim()!=='');say('<b>Explication ligne par ligne :</b>'+L.slice(0,25).map((l,i)=>{let t='instruction (calcul ou appel de fonction)';for(const r of RULES){const m=l.match(r[0]);if(m){t=r[1].replace('$1',m[1]).replace('$2',m[2]);break}}return `<div><small>${i+1}.</small> <code>${esc(l.trim())}</code> → ${esc(t)}</div>`}).join('')+(L.length>25?'<small>(25 premières lignes)</small>':'')+'<br><small>Complément : essaie de prédire ce que le code affiche avant de l’exécuter dans l’atelier.</small>')}
+function curMod(){for(let i=1;i<=10;i++){if(!$('#m'+i).hidden)return i}return 0}
+function hint(){const m=curMod(),H=HINTS[m];if(!H){say('Ouvre un module avec un exercice (2 à 10), puis redemande un indice.');return}
+ BOT.hl[m]=Math.min((BOT.hl[m]||0)+1,H.length);const l=BOT.hl[m];say(`💡 <b>Indice ${l}/${H.length}</b> (module ${m}) : `+H[l-1]+(l==H.length?'<br><small>Dernier indice. Je ne donne pas la solution complète : elle s’affiche dans l’exercice après 3 essais.</small>':''))}
+const BOT={lvl:{},hl:{}};
+function ask(q){q=q.trim();if(!q)return;say(esc(q),1);
+ if(/[;{}=]/.test(q)&&q.length>12||q.includes('\n')){explain(q);return}
+ const lq=q.toLowerCase();if(/indice|aide|bloqu/.test(lq)&&!/for|while/.test(lq)){hint();return}
+ const e=KB.find(x=>x.k.test(lq));if(!e){say('Je n’ai pas trouvé. Essaie un mot-clé : variable, prompt, if, boucle, fonction, tableau, DOM, erreur… ou colle ton code.');return}
+ const n=BOT.lvl[e.t]=(BOT.lvl[e.t]||0)+1;let h=e.a;
+ if(n>=2)h+=`<pre>${esc(e.e)}</pre>`;
+ if(n>=3)h+=`<b>Exercice similaire :</b> ${e.x}`;
+ h+=`<br><small>${e.ap?'Approfondissement (hors supports)':'Source : supports du cours'} · module ${e.m}${n<3?' · redemande pour plus de détails':''}</small>`;say(h)}
+$('#bot-btn').onclick=()=>{$('#bot').classList.toggle('open');if(!$('#blog').children.length)say('Salut ! Demande-moi une notion (variables, boucles, DOM…), colle du code pour une explication ligne par ligne, ou clique sur 💡 Indice. Je ne dis jamais la solution tout de suite.')};
+$('#bsend').onclick=()=>{const v=$('#bin').value;$('#bin').value='';ask(v)};
+$('#bin').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();$('#bsend').click()}};
+$('#bh').onclick=()=>{say('💡 Indice demandé',1);hint()};
+$('#bx').onclick=()=>{const v=$('#bin').value;if(!v.trim()){say('Colle d’abord ton code dans la zone de texte, puis reclique.');return}$('#bin').value='';say(esc(v).slice(0,200),1);explain(v)};
+/* Éditeur : coloration syntaxique + numéros de ligne */
+const HR={js:/([/][/].*|[/][*][^]*?[*][/])|("[^"]*"|'[^']*'|`[^`]*`)|(?<![A-Za-z0-9_])(let|const|var|function|return|if|else|for|while|do|switch|case|break|default|new|true|false|null|undefined|typeof)(?![A-Za-z0-9_])|(?<![A-Za-z_])([0-9]+([.][0-9]+)?)/g,
+ html:/(<!--[^]*?-->)|(<[/]?[a-zA-Z][^>]*>)/g,
+ css:/([/][*][^]*?[*][/])|([a-z-]+)(?=[ ]*:)|(#[0-9a-fA-F]{3,6}|[0-9]+([.][0-9]+)?(px|em|rem|%)?)/g};
+const HC={js:['c','s','k','n'],html:['c','t'],css:['c','k','n']};
+function hlz(code,lang){let out='',last=0;for(const m of code.matchAll(HR[lang])){out+=esc(code.slice(last,m.index));
+ const gi=m.findIndex((x,i)=>i>0&&x!==undefined)-1;out+=`<span class='tk-${HC[lang][gi]}'>${esc(m[0])}</span>`;last=m.index+m[0].length}
+ return out+esc(code.slice(last))+'\n'}
+function updEd(){const v=ed.value,n=v.split('\n').length;$('#hl').innerHTML=hlz(v,cur);$('#gut').textContent=Array.from({length:n},(_,i)=>i+1).join('\n');syncEd()}
+function syncEd(){$('#hl').scrollTop=ed.scrollTop;$('#hl').scrollLeft=ed.scrollLeft;$('#gut').scrollTop=ed.scrollTop}
+ed.addEventListener('input',updEd);ed.addEventListener('keyup',updEd);ed.addEventListener('scroll',syncEd);
+ed.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('#run').click()}});
+document.querySelectorAll('#edTabs button').forEach(b=>b.addEventListener('click',updEd));
+$('#reset').addEventListener('click',updEd);$('#loadp').addEventListener('click',updEd);updEd();
+/* Bilans élève / espace enseignant (sans base de données) */
+const enc=o=>'JSL1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
+try{$('#sname').value=localStorage.getItem('jslab3')||''}catch(e){}
+$('#bexp').onclick=()=>{const n=$('#sname').value.trim();if(!n){$('#bmsg').style.display='block';$('#bmsg').textContent='Saisis d’abord ton nom.';return}
+ try{localStorage.setItem('jslab3',n)}catch(e){}
+ const f={};stats.att.forEach(a=>{if(!a.ok)f[a.k]=(f[a.k]||0)+1});
+ const code=enc({n:n,d:Object.keys(done).filter(k=>k!='d'),e:Object.keys(stats.ex),a:stats.att.length,f:f,t:Date.now()});
+ $('#bcode').style.display='block';$('#bcode').value=code;$('#bmsg').style.display='block';$('#bmsg').textContent='Copie ce code et envoie-le à ton enseignant.';
+ try{navigator.clipboard.writeText(code).then(()=>$('#bmsg').textContent='✅ Code copié ! Envoie-le à ton enseignant.')}catch(e){}$('#bcode').select()};
+let cls=[];try{cls=JSON.parse(localStorage.getItem('jslab_cls')||'[]')}catch(e){}
+function rClass(){
+ const T=$('#tres');if(!cls.length){T.innerHTML='<div class="card">Aucun bilan importé pour l’instant.</div>';$('#tcsv').value='';return}
+ const mp=c=>c.d.length,avg=Math.round(cls.reduce((s,c)=>s+mp(c),0)/cls.length*10);
+ const agg={};cls.forEach(c=>Object.keys(c.f||{}).forEach(k=>{agg[k]=agg[k]||{n:0,s:0};agg[k].n+=c.f[k];agg[k].s++}));
+ const top=Object.keys(agg).sort((a,b)=>agg[b].n-agg[a].n).slice(0,5);
+ const rows=cls.map(c=>{const todo=EXL.filter(k=>!c.e.includes(k)&&(c.f||{})[k]);return `<tr><td>${esc(c.n)}</td><td>${mp(c)}/10</td><td>${c.e.length}/${EXL.length}</td><td>${c.a}</td><td>${todo.map(esc).join(', ')||'—'}</td></tr>`}).join('');
+ T.innerHTML=`<div class='card'><b>${cls.length} élève(s)</b> · progression moyenne : <b>${avg} %</b></div>
+ <div class='card' style='overflow-x:auto'><table style='width:100%;min-width:480px;text-align:left'><tr><th>Élève</th><th>Modules</th><th>Exercices</th><th>Tentatives</th><th>À reprendre</th></tr>${rows}</table></div>
+ <div class='card'><b>Difficultés rencontrées</b> (nombre d’échecs)<ul>${top.map(k=>`<li><code>${esc(k)}</code> : ${agg[k].n} échec(s), ${agg[k].s} élève(s)</li>`).join('')||'<li>Aucun échec enregistré.</li>'}</ul></div>`;
+ $('#tcsv').value=['nom;modules validés;exercices réussis;tentatives'].concat(cls.map(c=>[c.n,c.d.length,c.e.length,c.a].join(';'))).join('\n')}
+$('#tload').onclick=()=>{let ok=0,bad=0;$('#timp').value.split('\n').join(' ').split(' ').filter(x=>x.trim()).forEach(s=>{try{const o=dec(s.trim());const i=cls.findIndex(c=>c.n==o.n);if(i>=0){if(o.t>=cls[i].t)cls[i]=o}else cls.push(o);ok++}catch(e){bad++}});
+ try{localStorage.setItem('jslab_cls',JSON.stringify(cls))}catch(e){}
+ $('#tmsg').textContent=ok+' bilan(s) importé(s)'+(bad?', '+bad+' code(s) invalide(s)':'');$('#timp').value='';rClass()};
+$('#tclr').onclick=()=>{if($('#tclr').dataset.s){cls=[];try{localStorage.removeItem('jslab_cls')}catch(e){}$('#tclr').dataset.s='';$('#tclr').textContent='Vider la classe';rClass()}else{$('#tclr').dataset.s=1;$('#tclr').textContent='Confirmer ?'}};
+$('#tcopy').onclick=()=>{$('#tcsv').select();try{navigator.clipboard.writeText($('#tcsv').value)}catch(e){}};
+rClass();
+</script>
+</body>
+</html>
